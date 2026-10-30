@@ -19,7 +19,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.4.7/peerjs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="analytics-presenter.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1321,9 +1320,6 @@
                 modeLabel.dataset.translateKey = 'presenter_mode_label';
                 modeLabel.innerText = t('presenter_mode_label', 'Modo presentador');
                 modeLabel.classList.remove('hidden');
-                if (window.analyticsMarkPresenterView) {
-                    window.analyticsMarkPresenterView('directo-ticket');
-                }
             } else {
                 role.classList.add('hidden');
                 presenter.classList.add('hidden');

@@ -316,7 +316,7 @@
         </main>
 
         <footer class="text-center py-8 mt-10 text-sm text-gray-500">
-            <p id="footer-author">Creado por Juan José de Haro</p>
+            <p id="footer-author">Creado por <a href="https://jjdeharo.github.io/" target="_blank" rel="noopener" class="underline hover:text-gray-700">Juan José de Haro</a></p>
             <p><span id="footer-code-label">Código:</span> <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="license" class="underline hover:text-gray-700" id="footer-code-link">Licencia AGPL v3</a> · <span id="footer-content-label">Contenidos:</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license" class="underline hover:text-gray-700" id="footer-content-link">Licencia CC BY-SA 4.0</a></p>
             <div class="mt-4 flex justify-center items-center gap-x-4">
                 <a href="https://github.com/jjdeharo/directo" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700" title="Ver el proyecto en GitHub" data-i18n-title="footer-github-title">
@@ -396,6 +396,22 @@
                 if (element) {
                     if (key === 'manual-link-title') {
                         element.setAttribute('title', translations[lang][key]);
+                    } else if (key === 'footer-author') {
+                        const text = translations[lang][key];
+                        const name = 'Juan José de Haro';
+                        const pos = text.indexOf(name);
+                        element.textContent = '';
+                        if (pos === -1) {
+                            element.textContent = text;
+                        } else {
+                            const link = document.createElement('a');
+                            link.href = 'https://jjdeharo.github.io/';
+                            link.target = '_blank';
+                            link.rel = 'noopener';
+                            link.className = 'underline hover:text-gray-700';
+                            link.textContent = name;
+                            element.append(text.slice(0, pos), link, text.slice(pos + name.length));
+                        }
                     } else {
                         element.innerText = translations[lang][key];
                     }
